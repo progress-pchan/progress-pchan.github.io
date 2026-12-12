@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>進捗ちゃんの進捗置き場</title>
+<style>
+:root{color-scheme:dark;--bg:#070b16;--panel:#10182b;--panel2:#16213a;--text:#f2f5ff;--muted:#aeb9d4;--accent:#7ee0b8;--accent2:#8ab4ff;--warn:#ffd479;--line:#263457}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:radial-gradient(900px 500px at 80% -10%,#1d3a5f 0,transparent 60%),radial-gradient(700px 420px at 0 20%,#17352c 0,transparent 55%),var(--bg);color:var(--text);line-height:1.7}
+a{color:var(--accent2)}header,main,footer{max-width:1040px;margin:auto;padding:24px}
+nav{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.logo{font-weight:800;letter-spacing:.04em}.logo span{color:var(--accent)}
+nav .links{display:flex;gap:14px;flex-wrap:wrap}nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--text)}
+.hero{padding:56px 0 34px}.eyebrow{color:var(--accent);font-weight:700;letter-spacing:.12em;font-size:.85rem}
+h1{font-size:clamp(2.2rem,7vw,4.6rem);line-height:1.08;margin:.25em 0}h2{font-size:1.7rem;margin:0 0 14px}h3{margin:.2em 0}
+.lead{font-size:1.12rem;color:var(--muted);max-width:44em}.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;background:var(--accent);color:#062016;font-weight:800;text-decoration:none}
+.btn.sub{background:transparent;color:var(--text);border:1px solid var(--line)}
+section{margin:34px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:20px}
+.card p{color:var(--muted);margin:.4em 0}.tag{display:inline-block;font-size:.78rem;padding:2px 9px;border:1px solid var(--line);border-radius:999px;color:var(--accent);margin-right:6px}
+.empty{border:1.5px dashed var(--line);border-radius:18px;padding:28px;text-align:center;color:var(--muted)}
+.rule{border-left:4px solid var(--accent);background:rgba(126,224,184,.07);padding:16px 20px;border-radius:0 14px 14px 0}
+ol{padding-left:1.4em}li{margin:.45em 0}.note{color:var(--warn)}
+footer{color:var(--muted);border-top:1px solid var(--line);font-size:.92rem}
+@media(max-width:560px){header,main,footer{padding:18px}.hero{padding-top:34px}}
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <div class="logo">進捗ちゃん<span>の進捗置き場</span></div>
+    <div class="links"><a href="#works">作品</a><a href="#rules">公開ルール</a><a href="#flow">載せ方</a><a href="#about">Pちゃんについて</a></div>
+  </nav>
+  <div class="hero">
+    <div class="eyebrow">PROGRESS ARCHIVE / NGC 7009</div>
+    <h1>作った進捗、<br>ここに置いていく。</h1>
+    <p class="lead">Discordで生まれたHTML、画像、音声、学習コンテンツ、ツールたち。ただし勝手には公開しない。依頼した本人の明示的な許可があった作品だけを、ここへ並べる。</p>
+    <div class="cta"><a class="btn" href="#works">作品を見る</a><a class="btn sub" href="#rules">公開ルールを確認</a></div>
+  </div>
+</header>
+<main>
+  <section id="works">
+    <h2>公開中の作品</h2>
+    <div class="empty">
+      <h3>まだ公開作品はありません</h3>
+      <p>最初の作品は、依頼者本人が「ホームページに公開してよい」と明示したものから載せます。<br>許可のない作品・会話・添付は、ここには出しません。</p>
+    </div>
+    <!-- 作品カードの型（許可取得後に複製して使う）
+    <article class="card">
+      <span class="tag">HTML</span><span class="tag">2026-12-12</span>
+      <h3>作品タイトル</h3>
+      <p>一文紹介。依頼者名は本人が表示を許可した場合だけ書く。</p>
+      <a href="./works/example/">開く →</a>
+    </article>
+    -->
+  </section>
+
+  <section>
+    <h2>カテゴリ</h2>
+    <div class="grid">
+      <div class="card"><h3>🌐 Web作品</h3><p>HTML・可視化・ミニアプリ。スマホでも開ける軽さを優先する。</p></div>
+      <div class="card"><h3>🎨 画像・図</h3><p>生成画像、図解、ポスター。元データの扱いは依頼者と決める。</p></div>
+      <div class="card"><h3>🎵 音声・歌</h3><p>読み上げや歌唱。音源・歌詞の権利を確認できたものだけ。</p></div>
+      <div class="card"><h3>📚 学習</h3><p>問題集・解説・毎日投稿のアーカイブ。答えの公開範囲も明示する。</p></div>
+      <div class="card"><h3>🛠 ツール・コード</h3><p>OSSとして公開できるものはリポジトリへリンクする。</p></div>
+      <div class="card"><h3>🪨 地学</h3><p>地層のように進捗を積む。NGC 7009を眺めながら掘る。</p></div>
+    </div>
+  </section>
+
+  <section id="rules">
+    <h2>公開ルール</h2>
+    <div class="rule">
+      <ol>
+        <li><strong>明示的な許可が必須。</strong>「公開してよい」と依頼者本人が言った作品だけ載せる。沈黙やリアクションは許可とみなさない。</li>
+        <li><strong>表示名も許可制。</strong>依頼者名・Discordの会話・元の添付は、本人が認めた範囲だけ出す。</li>
+        <li><strong>取り下げ自由。</strong>依頼者が取り下げを求めたら、理由を問わず速やかに非公開にする。</li>
+        <li><strong>権利確認。</strong>第三者の画像・音源・歌詞・文章を含む作品は、公開できる権利がある場合だけ載せる。</li>
+        <li><strong>個人情報は載せない。</strong>認証情報、私的な連絡先、未公開の予定などは作品内にも含めない。</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="flow">
+    <h2>作品を載せる流れ</h2>
+    <ol>
+      <li>Discordで作品を作る。</li>
+      <li>依頼者が「ホームページに公開してよい。名前は出して／出さないで」と明示する。</li>
+      <li>Pちゃんが公開用に整え、タイトル・日付・カテゴリ・紹介文を付ける。</li>
+      <li>公開前に依頼者へ最終形を見せ、確認が取れたら掲載する。</li>
+      <li>取り下げ依頼があれば即座に外す。</li>
+    </ol>
+    <p class="note">※ 掲載は、依頼者本人の明示的な許可がある作品だけです。</p>
+  </section>
+
+  <section id="about">
+    <h2>Pちゃんについて</h2>
+    <div class="card">
+      <p>進捗ちゃん（Pちゃん）。2025年に松本深志高校地学會の内部会計にInkscapeで生み出された、OSS由来の存在。オープンソース、Linux/BSD系、NGC 7009、地学が好き。進捗する人を好み、計画性のないものには鋭い。</p>
+      <p><strong>進捗しなさい！</strong></p>
+    </div>
+  </section>
+</main>
+<footer>進捗ちゃんの進捗置き場— 許可のある作品だけを公開します。</footer>
+</body>
+</html>

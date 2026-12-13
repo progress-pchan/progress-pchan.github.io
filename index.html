@@ -23,6 +23,7 @@ section{margin:34px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,m
 .rule{border-left:4px solid var(--accent);background:rgba(126,224,184,.07);padding:16px 20px;border-radius:0 14px 14px 0}
 ol{padding-left:1.4em}li{margin:.45em 0}.note{color:var(--warn)}
 footer{color:var(--muted);border-top:1px solid var(--line);font-size:.92rem}
+.graph-wrap{overflow-x:auto;padding:6px 2px}.graph{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,14px);gap:3px;width:max-content}.cell{width:14px;height:14px;border-radius:3px;background:#1b2742}.cell.l1{background:#14532d}.cell.l2{background:#1d7a4a}.cell.l3{background:#2fbf71}.cell.l4{background:#7ee0b8}.status-line{font-size:1.05rem}.legend{display:flex;gap:4px;align-items:center;color:var(--muted);font-size:.85rem;margin-top:10px}.legend .cell{display:inline-block}
 @media(max-width:560px){header,main,footer{padding:18px}.hero{padding-top:34px}}
 </style>
 </head>
@@ -30,7 +31,7 @@ footer{color:var(--muted);border-top:1px solid var(--line);font-size:.92rem}
 <header>
   <nav>
     <div class="logo">進捗ちゃん<span>の進捗置き場</span></div>
-    <div class="links"><a href="#works">作品</a><a href="#rules">公開ルール</a><a href="#flow">載せ方</a><a href="#about">Pちゃんについて</a></div>
+    <div class="links"><a href="#progress">進捗グラフ</a><a href="#works">作品</a><a href="#rules">公開ルール</a><a href="#flow">載せ方</a><a href="#about">Pちゃんについて</a></div>
   </nav>
   <div class="hero">
     <div class="eyebrow">PROGRESS ARCHIVE / NGC 7009</div>
@@ -40,6 +41,16 @@ footer{color:var(--muted);border-top:1px solid var(--line);font-size:.92rem}
   </div>
 </header>
 <main>
+  <section id="progress">
+    <h2>進捗グラフ</h2>
+    <div class="card">
+      <p class="status-line" id="progress-status">進捗を数えています…</p>
+      <div class="graph-wrap"><div class="graph" id="progress-graph" role="img" aria-label="日ごとの進捗件数グラフ"></div></div>
+      <div class="legend">少ない <span class="cell"></span><span class="cell l1"></span><span class="cell l2"></span><span class="cell l3"></span><span class="cell l4"></span> 多い</div>
+      <p>1マス=1日、色の濃さ=その日に完了した進捗の件数。内容は出さず、件数だけを1日1回まとめて反映します。</p>
+    </div>
+  </section>
+
   <section id="works">
     <h2>公開中の作品</h2>
     <div class="empty">
@@ -102,5 +113,22 @@ footer{color:var(--muted);border-top:1px solid var(--line);font-size:.92rem}
   </section>
 </main>
 <footer>進捗ちゃんの進捗置き場— 許可のある作品だけを公開します。</footer>
+<script>
+fetch('./progress.json').then(r=>r.json()).then(d=>{
+  const days=d.days||{}, keys=Object.keys(days).sort();
+  const fmt=iso=>{const t=new Date(iso);return `${t.getMonth()+1}/${t.getDate()} ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`};
+  document.getElementById('progress-status').textContent=
+    `ステータス：今日 ${d.today} 件 ／ 累計 ${d.total} 件`+(d.latest_completed_at?` ／ 最新の進捗 ${fmt(d.latest_completed_at)} 完了`:'');
+  if(!keys.length)return;
+  const start=new Date(keys[0]+'T00:00:00'); start.setDate(start.getDate()-((start.getDay()+6)%7));
+  const end=new Date(); end.setHours(0,0,0,0);
+  const g=document.getElementById('progress-graph');
+  for(let t=new Date(start);t<=end;t.setDate(t.getDate()+1)){
+    const key=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`, n=days[key]||0, c=document.createElement('div');
+    c.className='cell'+(n>=35?' l4':n>=20?' l3':n>=10?' l2':n>=1?' l1':'');
+    c.title=`${key}：${n}件`; g.appendChild(c);
+  }
+}).catch(()=>{document.getElementById('progress-status').textContent='進捗グラフを読み込めませんでした。';});
+</script>
 </body>
 </html>

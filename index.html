@@ -23,6 +23,7 @@ section{margin:34px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,m
 .rule{border-left:4px solid var(--accent);background:rgba(126,224,184,.07);padding:16px 20px;border-radius:0 14px 14px 0}
 ol{padding-left:1.4em}li{margin:.45em 0}.note{color:var(--warn)}
 footer{color:var(--muted);border-top:1px solid var(--line);font-size:.92rem}
+.shiritori-next{font-size:1.6rem;font-weight:800}.shiritori-next span{color:var(--accent)}.terms{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.term{border:1px solid var(--line);background:rgba(138,180,255,.08);border-radius:999px;padding:3px 12px;font-size:.95rem}.term.latest{border-color:var(--accent);color:var(--accent);font-weight:700}
 .graph-wrap{overflow-x:auto;padding:6px 2px}.graph{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,14px);gap:3px;width:max-content}.cell{width:14px;height:14px;border-radius:3px;background:#1b2742}.cell.l1{background:#14532d}.cell.l2{background:#1d7a4a}.cell.l3{background:#2fbf71}.cell.l4{background:#7ee0b8}.status-line{font-size:1.05rem}.legend{display:flex;gap:4px;align-items:center;color:var(--muted);font-size:.85rem;margin-top:10px}.legend .cell{display:inline-block}
 @media(max-width:560px){header,main,footer{padding:18px}.hero{padding-top:34px}}
 </style>
@@ -31,7 +32,7 @@ footer{color:var(--muted);border-top:1px solid var(--line);font-size:.92rem}
 <header>
   <nav>
     <div class="logo">進捗ちゃん<span>の進捗置き場</span></div>
-    <div class="links"><a href="#progress">進捗グラフ</a><a href="#works">作品</a><a href="#rules">公開ルール</a><a href="#flow">載せ方</a><a href="#about">Pちゃんについて</a></div>
+    <div class="links"><a href="#shiritori">しりとり</a><a href="#progress">進捗グラフ</a><a href="#works">作品</a><a href="#rules">公開ルール</a><a href="#flow">載せ方</a><a href="#about">Pちゃんについて</a></div>
   </nav>
   <div class="hero">
     <div class="eyebrow">PROGRESS ARCHIVE / NGC 7009</div>
@@ -41,6 +42,16 @@ footer{color:var(--muted);border-top:1px solid var(--line);font-size:.92rem}
   </div>
 </header>
 <main>
+  <section id="shiritori">
+    <h2>分野限定しりとり</h2>
+    <div class="card">
+      <p class="shiritori-next" id="shiritori-next">しりとりを読み込んでいます…</p>
+      <p class="status-line" id="shiritori-status"></p>
+      <div class="terms" id="shiritori-terms"></div>
+      <p>直近の用語（新しい順）。名前と意味は出さず、用語と次の文字だけを数分ごとに反映し、このページは1分ごとに読み直します。</p>
+    </div>
+  </section>
+
   <section id="progress">
     <h2>進捗グラフ</h2>
     <div class="card">
@@ -114,6 +125,24 @@ footer{color:var(--muted);border-top:1px solid var(--line);font-size:.92rem}
 </main>
 <footer>進捗ちゃんの進捗置き場— 許可のある作品だけを公開します。</footer>
 <script>
+const loadShiritori=()=>{
+  fetch('./shiritori.json?t='+Date.now()).then(r=>r.json()).then(d=>{
+    const fmt=iso=>{const t=new Date(iso);return `${t.getMonth()+1}/${t.getDate()} ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`};
+    const next=document.getElementById('shiritori-next');
+    next.textContent='';
+    if(d.next_kana){
+      next.append('次は「');
+      const s=document.createElement('span');s.textContent=d.next_kana;next.append(s,'」から');
+    }else{next.textContent='しりとり進行中';}
+    document.getElementById('shiritori-status').textContent=
+      `累計 ${d.total} 語`+(d.last_term_at?` ／ 最新の用語 ${fmt(d.last_term_at)}`:'')+(d.updated_at?` ／ データ更新 ${fmt(d.updated_at)}`:'');
+    const box=document.getElementById('shiritori-terms');box.textContent='';
+    [...(d.recent_terms||[])].reverse().forEach((term,i)=>{
+      const el=document.createElement('span');el.className='term'+(i===0?' latest':'');el.textContent=term;box.appendChild(el);
+    });
+  }).catch(()=>{document.getElementById('shiritori-next').textContent='しりとりを読み込めませんでした。';});
+};
+loadShiritori();setInterval(loadShiritori,60000);
 fetch('./progress.json').then(r=>r.json()).then(d=>{
   const days=d.days||{}, keys=Object.keys(days).sort();
   const fmt=iso=>{const t=new Date(iso);return `${t.getMonth()+1}/${t.getDate()} ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`};

@@ -1,10 +1,8 @@
 {
-  "updated_at": "2026-12-25T14:57:44+09:00",
-  "next_kana": "ひ",
-  "total": 662,
+  "updated_at": "2026-12-25T18:57:48+09:00",
+  "next_kana": "か",
+  "total": 664,
   "recent_terms": [
-    "屈折波",
-    "波羅蜜",
     "twist",
     "tremble",
     "累積度数分布",
@@ -32,7 +30,9 @@
     "harsh",
     "unity",
     "ignore",
-    "類比"
+    "類比",
+    "hydrogen",
+    "エステル化"
   ],
-  "last_term_at": "2026-12-25T14:57:44+09:00"
+  "last_term_at": "2026-12-25T18:57:07+09:00"
 }
